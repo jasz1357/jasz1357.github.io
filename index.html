@@ -772,21 +772,21 @@ footer{color:#3d3672}
       <article class="proj" id="p-orbit">
         <div class="cv" aria-hidden="true"><canvas data-k="orbit"></canvas></div>
         <div class="pb">
-        <div class="big"><b>584</b><span>multi-tool workflows indexed, plus 117 AI skills</span></div>
+        <div class="big"><b>695</b><span>AI skills to choose from, plus 520 workflows</span></div>
         <h3>Skill Orbit</h3>
-        <p class="meta">AI tool recommendation assistant · personal project · Feb – Jun 2026</p>
-        <a class="repo" href="https://github.com/jasz1357/skill-orbit" target="_blank" rel="noopener">GitHub: github.com/jasz1357/skill-orbit ↗</a>
-        <p class="sum">Tell it what you want to make, and it suggests three ways to do it with AI tools.</p>
-        <div class="viz"><p>Different wording, same task</p>
-          <div class="flow"><span>“PPT”</span><span>“slide deck”</span><em>→</em><span class="k">one task</span><em>→</em><span class="k">3 plans</span></div>
+        <p class="meta">AI tool recommendation assistant · two-person project · Feb – Dec 2026</p>
+        <a class="repo" href="https://skill-orbit.pages.dev" target="_blank" rel="noopener">Try it live: skill-orbit.pages.dev ↗</a>
+        <p class="sum">Tell it what you need, or drop in a photo or file. It picks the right AI tools and maps the steps on a 3D globe.</p>
+        <div class="viz"><p>From request to plan</p>
+          <div class="flow"><span>Text</span><span>Photo</span><span>File</span><em>→</em><span class="k">AI tools</span><em>→</em><span class="k">step-by-step plan</span></div>
         </div>
         <details class="more"><summary>How it works</summary><ul class="pts">
-          <li><b>Backend.</b> FastAPI, SQLAlchemy, SQLite and Alembic; each of the three plans comes with reasons, trade-offs and steps.</li>
-          <li><b>Matching.</b> Intent detection, vector retrieval and re-ranking (384-dim local hash embeddings, optional OpenAI embeddings); vague requests get 1–3 clarifying questions.</li>
-          <li><b>Front end.</b> A bilingual English and Chinese 3D WebGL orbit in vanilla JS, with a thumbs up/down loop that re-ranks future results.</li>
-          <li><b>Shipping.</b> Docker packaging, pytest quality tests (8 intents, 125 option combinations) and GitHub Actions CI.</li>
+          <li><b>Input.</b> Type a task or upload a photo or file (PDF, Word, PowerPoint), in English or Chinese. An LLM assistant picks suitable AI tools and writes step-by-step instructions with copy-ready prompts.</li>
+          <li><b>Matching.</b> Plans are grounded in a library of 695 AI skills and 520 workflows, searched with a custom ranker (concept matching, rarity weighting, title boost). Follow-up messages revise the plan.</li>
+          <li><b>Globe.</b> Each workflow becomes a numbered route on an interactive 3D globe (Three.js, WebGL). Uploaded files are parsed in the browser.</li>
+          <li><b>Shipping.</b> Deployed on Cloudflare Pages and Workers. The original backend used FastAPI and SQLite, with pytest tests and GitHub Actions CI.</li>
         </ul></details>
-        <ul class="tags"><li>FastAPI</li><li>Vector retrieval</li><li>WebGL</li><li>Docker</li></ul>
+        <ul class="tags"><li>LLM assistant</li><li>Three.js</li><li>Cloudflare</li><li>FastAPI</li></ul>
         <div class="foot"><button class="btn" data-q="How does Skill Orbit work?">Ask my twin about this</button></div>
         </div>
       </article>
@@ -952,7 +952,7 @@ const ZH={
 'NUS and UC San Diego':'新加坡国立大学与 UCSD','MSc now, B.S. with a 3.86 GPA':'硕士在读，本科 GPA 3.86',
 '3.1× faster on 4 ranks':'4 进程加速 3.1 倍','MPI + CUDA conjugate gradient solver':'MPI + CUDA 共轭梯度求解器',
 '48.5M weather readings':'4850 万条气象数据','Rainfall prediction with Spark MLlib':'用 Spark MLlib 预测降雨',
-'AI tool recommender, code on GitHub':'AI 工具推荐助手，代码见 GitHub',
+'AI tool recommender, try it live':'AI 工具推荐助手，可在线体验',
 'Fourteen countries':'去过十四个国家','See them on my travel map':'在旅行地图上看看都有哪里','Piano and bamboo flute':'钢琴与竹笛','Play a line of sheet music yourself':'亲手弹一行乐谱','Meet my AI twin':'认识我的 AI 分身','Ask it anything about me':'关于我的问题，尽管问',
 /* journey map */
 'Study line':'学业线','Work line':'工作线','Build line':'项目线','Drawn to scale: one tick is one month':'按时间比例绘制，每格代表一个月',
@@ -999,14 +999,25 @@ const ZH={
 'The trick.':'巧思：','The threshold is an input, through 6× row expansion, with leakage-safe window features.':'将每行数据扩展为 6 行，使阈值本身成为模型输入；窗口特征的构造避免了数据泄漏。',
 'The test.':'测试：','Time-split on 2024 data (0.4–6% positives): AUC-ROC 0.84–0.88, AUC-PR 0.23–0.53, plus Brier score. Packaged as a CLI predictor.':'按时间划分，以 2024 年数据为测试集（正样本占 0.4–6%）：AUC-ROC 0.84–0.88，AUC-PR 0.23–0.53，并评估了 Brier 分数。最终封装为命令行预测工具。',
 'Logistic regression':'逻辑回归',
-'multi-tool workflows indexed, plus 117 AI skills':'个多工具工作流，另收录 117 个 AI 技能','AI tool recommendation assistant · personal project · Feb – Jun 2026':'AI 工具推荐助手 · 个人项目 · 2026 年 2–6 月',
-'Tell it what you want to make, and it suggests three ways to do it with AI tools.':'告诉它你想做什么，它会给出三套用 AI 工具实现的方案。',
-'Different wording, same task':'说法不同，任务相同','“slide deck”':'“幻灯片”','one task':'同一任务','3 plans':'3 套方案',
-'Backend.':'后端：','FastAPI, SQLAlchemy, SQLite and Alembic; each of the three plans comes with reasons, trade-offs and steps.':'FastAPI、SQLAlchemy、SQLite 和 Alembic；三套方案各附推荐理由、优劣权衡和操作步骤。',
-'Matching.':'匹配：','Intent detection, vector retrieval and re-ranking (384-dim local hash embeddings, optional OpenAI embeddings); vague requests get 1–3 clarifying questions.':'意图识别、向量检索与重排序（384 维本地哈希嵌入，可选用 OpenAI 嵌入）；需求模糊时，会先追问 1–3 个问题。',
-'Front end.':'前端：','A bilingual English and Chinese 3D WebGL orbit in vanilla JS, with a thumbs up/down loop that re-ranks future results.':'用原生 JS 编写的中英双语 3D WebGL 星轨界面；用户的点赞和点踩会影响后续结果的排序。',
-'Shipping.':'交付：','Docker packaging, pytest quality tests (8 intents, 125 option combinations) and GitHub Actions CI.':'Docker 打包、pytest 质量测试（8 类意图、125 种选项组合）以及 GitHub Actions 持续集成。',
-'Vector retrieval':'向量检索',
+'AI skills to choose from, plus 520 workflows':'项 AI 技能可供匹配，另有 520 个工作流',
+'AI tool recommendation assistant · two-person project · Feb – Dec 2026':'AI 工具推荐助手 · 两人合作项目 · 2026 年 2–12 月',
+'Try it live: skill-orbit.pages.dev ↗':'在线体验：skill-orbit.pages.dev ↗',
+'Tell it what you need, or drop in a photo or file. It picks the right AI tools and maps the steps on a 3D globe.':'说出你的需求，或上传图片、文件，它会挑选合适的 AI 工具，并把操作步骤画成 3D 地球上的路线。',
+'From request to plan':'从需求到方案',
+'Text':'文字',
+'Photo':'图片',
+'File':'文件',
+'AI tools':'AI 工具',
+'step-by-step plan':'分步方案',
+'Input.':'输入：',
+'Type a task or upload a photo or file (PDF, Word, PowerPoint), in English or Chinese. An LLM assistant picks suitable AI tools and writes step-by-step instructions with copy-ready prompts.':'支持中英文，可输入文字，或上传图片、文件（PDF、Word、PowerPoint）。大模型助手会匹配合适的 AI 工具，并生成分步操作说明与可直接复制的提示词。',
+'Matching.':'匹配：',
+'Plans are grounded in a library of 695 AI skills and 520 workflows, searched with a custom ranker (concept matching, rarity weighting, title boost). Follow-up messages revise the plan.':'方案以涵盖 695 项 AI 技能和 520 个工作流的资源库为依据，通过自定义排序算法（概念匹配、稀有度加权、标题加权）检索。继续追问，即可调整方案。',
+'Globe.':'地球：',
+'Each workflow becomes a numbered route on an interactive 3D globe (Three.js, WebGL). Uploaded files are parsed in the browser.':'每个工作流都会变成可交互 3D 地球上的一条编号路线（Three.js/WebGL）；上传的文件在浏览器端解析。',
+'Shipping.':'交付：',
+'Deployed on Cloudflare Pages and Workers. The original backend used FastAPI and SQLite, with pytest tests and GitHub Actions CI.':'部署于 Cloudflare Pages 与 Workers；初版后端采用 FastAPI 与 SQLite，配有 pytest 测试与 GitHub Actions 持续集成。',
+'LLM assistant':'大模型助手',
 'word research paper on AI disclosure':'词研究论文，聚焦 AI 信息披露','AI disclosure and profitability':'AI 信息披露与盈利能力',
 'NLP analysis of 10-K filings · University of Oxford summer program · Jul – Aug 2025 · Tutor: Jean-Guillaume Magre':'10-K 年报的 NLP 分析 · 牛津大学暑期项目 · 2025 年 7–8 月 · 导师：Jean-Guillaume Magre',
 'Do companies that talk more about AI in their annual filings earn more? In my sample, no.':'在年报中更多谈及 AI 的公司，盈利会更好吗？在我的样本中，并没有。',
@@ -1277,7 +1288,7 @@ const ROUTES={
   engineer:[
     {n:'3.1× faster on 4 ranks',t:'MPI + CUDA conjugate gradient solver',to:'p-cg',l:'build'},
     {n:'48.5M weather readings',t:'Rainfall prediction with Spark MLlib',to:'p-spark',l:'build'},
-    {n:'Skill Orbit',t:'AI tool recommender, code on GitHub',to:'p-orbit',l:'build'}],
+    {n:'Skill Orbit',t:'AI tool recommender, try it live',to:'p-orbit',l:'build'}],
   curious:[
     {n:'Fourteen countries',t:'See them on my travel map',to:'hob-travel',l:'play'},
     {n:'Piano and bamboo flute',t:'Play a line of sheet music yourself',to:'hob-music',l:'play'},
@@ -1415,7 +1426,7 @@ const INTENTS=[
   {k:'exp',q:'Walk me through your experience',kw:['experience','work','job','intern','career','shopee','iflytek','cinda','company','companies','employ'],s:['experience','exp-iflytek'],
    a:"Three internships so far. At Cinda Securities (2024) I built and back-tested stock-selection factors and wrote market reports. At iFLYTEK (2026) I designed an LLM operations plan and built its admin backend. Next, from January 2027, I'm a business intelligence intern at Shopee Singapore."},
   {k:'proj',q:'Show me your best project',kw:['project','portfolio','impressive','best','proud','github','built'],s:['p-cg','p-spark','p-orbit'],
-   a:"Depends what you care about. Systems: an MPI + CUDA conjugate gradient solver with a 3.1× speedup on 4 ranks. ML at scale: a Spark MLlib rain predictor trained on 48.5M readings. Product: Skill Orbit, an AI tool recommender with a 3D WebGL front end."},
+   a:"Depends what you care about. Systems: an MPI + CUDA conjugate gradient solver with a 3.1× speedup on 4 ranks. ML at scale: a Spark MLlib rain predictor trained on 48.5M readings. Product: Skill Orbit, a live AI tool recommender that maps every plan on a 3D globe."},
   {k:'skills',q:"What's your tech stack?",kw:['skill','stack','python','sql','tools','tech','programming','c++','java','tableau','pandas'],s:['skills'],
    a:"Python, C++, SQL, R and Java. For scale: Spark (PySpark, MLlib), MPI, CUDA and Linux/HPC with PBS, plus MySQL and Cassandra. For analysis: pandas, NumPy, scikit-learn, Tableau and Power BI. And I use Claude Code and LLM APIs every day."},
   {k:'fun',q:'What do you do for fun?',kw:['fun','hobby','hobbies','free time','weekend','interest','outside work'],s:['hobbies'],
@@ -1424,8 +1435,8 @@ const INTENTS=[
    a:"Email is fastest: jiarongzhang@u.nus.edu. You can also find me on LinkedIn, and my code is on GitHub at github.com/jasz1357."},
   {k:'hpc',q:'Tell me about your HPC and CUDA work',kw:['hpc','cuda','mpi','gpu','parallel','distributed','spark','conjugate','solver','cluster','scal'],s:['p-cg','p-spark'],
    a:"In DSA5208 at NUS my group built a matrix-free conjugate gradient solver in C++17 with MPI and CUDA kernels for 2D/3D Poisson systems (262K unknowns), validated to 1e-10 against serial, with a 3.1× speedup on 4 ranks on the Vanda HPC cluster. We also built a PySpark/MLlib rainfall model on 48.5M readings."},
-  {k:'llm',q:'What have you built with LLMs?',kw:[' ai ','llm','claude','agent','gpt','model routing','skill orbit','recommend','embedding'],s:['exp-iflytek','p-orbit'],
-   a:"At iFLYTEK I designed an LLM operations plan (multi-model API routing, cost, latency and usage tracking, alerting), built its admin backend, and wrote internal guides to tools like Claude. On my own I built Skill Orbit, which matches requests to 117 AI skills and 584 workflows with intent detection, vector retrieval and re-ranking."},
+  {k:'llm',q:'What have you built with LLMs?',kw:[' ai ','llm','llms','claude','agent','gpt','model routing','skill orbit','recommend','embedding'],s:['exp-iflytek','p-orbit'],
+   a:"At iFLYTEK I designed an LLM operations plan (multi-model API routing, cost, latency and usage tracking, alerting), built its admin backend, and wrote internal guides to tools like Claude. In a two-person team I also built Skill Orbit (skill-orbit.pages.dev): give it a task, a photo or a file, and it searches 695 AI skills and 520 workflows, writes the steps and draws them as a route on a 3D globe."},
   {k:'edu',q:'Where did you study?',kw:['study','school','universit','education','degree','gpa','nus','ucsd','san diego','oxford','course','master','bachelor','math'],s:['education'],
    a:"I'm doing an MSc in Data Science & Machine Learning at NUS (expected June 2027). Before that I earned a B.S. in Mathematics (Probability & Statistics) with a Business Economics minor at UC San Diego, GPA 3.86/4.0, and joined a summer research program at Oxford in 2025."},
   {k:'finance',q:'Any finance or business experience?',kw:['financ','quant','stock','trading','business',' bi ','analytics','econom','market','invest'],s:['exp-cinda','p-oxford'],
@@ -1435,7 +1446,13 @@ const INTENTS=[
   {k:'travel',q:'Where have you traveled?',kw:['travel','trip','countr','visit','europe',' uk ','italy','germany','austria','greece','korea','france','canada','thailand','cambodia','nepal','been to','abroad'],s:['hobbies'],
    a:"I'm a big fan of traveling: the United States, Canada, the United Kingdom, France, Germany, Austria, Italy, Greece, China, South Korea, Nepal, Thailand, Cambodia and Singapore, and the list keeps growing."},
   {k:'lang',q:'What languages do you speak?',kw:['speak','mandarin','english','chinese','toefl','gre','language'],s:['skills'],
-   a:"Mandarin is my native language, and my English is near-native (TOEFL 113, GRE 328)."}
+   a:"Mandarin is my native language, and my English is near-native (TOEFL 113, GRE 328)."},
+  {k:"orbit",q:"How does Skill Orbit work?",kw:["skill orbit", "orbit", "globe", "workflow"],s:["p-orbit"],
+   a:"Skill Orbit is a live web app I built in a two-person team: skill-orbit.pages.dev. You type a task or upload a photo or file, in English or Chinese. An LLM assistant searches 695 AI skills and 520 workflows with a custom ranker, picks the tools and writes the steps with copy-ready prompts, and the plan appears as a numbered route on a 3D globe. Ask a follow-up and it revises the plan."},
+  {k:"spark",q:"Tell me about the Spark rainfall prediction project",kw:["spark", "rain", "weather", "mllib"],s:["p-spark"],
+   a:"It's a group project from DSA5208 at NUS that asks: will it rain in the next 30 minutes? We used PySpark and MLlib on 48.5M weather-station readings from 2017–24 to train an L2 logistic regression, with the rain threshold as an input. On the 2024 test data, AUC-ROC was 0.84–0.88 and AUC-PR was 0.23–0.53."},
+  {k:"oxford",q:"What did you find in your Oxford research on AI disclosure?",kw:["oxford", "disclosure", "10 k", "filing", "research"],s:["p-oxford"],
+   a:"I asked whether companies that talk more about AI in their 10-K filings earn more. In my sample (NVIDIA, JPMorgan Chase and CVS Health), I scored AI usage and responsible AI, regressed the scores against stock and profit indicators, and found no significant link. I wrote it up as a 6,000-word paper."}
 ];
 const ZI={
  "about": {
@@ -1476,7 +1493,7 @@ const ZI={
    "最好",
    "最满意"
   ],
-  "a": "看你对什么感兴趣。系统方向：MPI + CUDA 共轭梯度求解器，4 进程加速 3.1 倍。大规模机器学习：基于 4850 万条气象数据的 Spark MLlib 降雨预测模型。产品方向：Skill Orbit，一款带 3D WebGL 界面的 AI 工具推荐助手。"
+  "a": "看你对什么感兴趣。系统方向：MPI + CUDA 共轭梯度求解器，4 进程加速 3.1 倍。大规模机器学习：基于 4850 万条气象数据的 Spark MLlib 降雨预测模型。产品方向：Skill Orbit，一款已上线的 AI 工具推荐助手，会把每套方案画成 3D 地球上的路线。"
  },
  "skills": {
   "q": "你的技术栈有哪些？",
@@ -1557,7 +1574,7 @@ const ZI={
    "嵌入",
    "人工智能"
   ],
-  "a": "在科大讯飞，我设计了大模型运维方案（多模型 API 路由，成本、延迟与用量监控，告警），搭建了管理后台，还为 Claude 等工具撰写了内部使用文档。我自己开发了 Skill Orbit，通过意图识别、向量检索和重排序，把需求匹配到 117 个 AI 技能和 584 个工作流。"
+  "a": "在科大讯飞，我设计了大模型运维方案（多模型 API 路由，成本、延迟与用量监控，告警），搭建了管理后台，还为 Claude 等工具撰写了内部使用文档。我还与一位同伴合作开发了 Skill Orbit（skill-orbit.pages.dev）：输入文字，或上传图片、文件，它就会检索 695 项 AI 技能和 520 个工作流，写出操作步骤，并画成 3D 地球上的路线。"
  },
  "edu": {
   "q": "你在哪里读书？",
@@ -1651,7 +1668,10 @@ const ZI={
    "toefl"
   ],
   "a": "普通话是我的母语，英语接近母语水平（托福 113，GRE 328）。"
- }
+ },
+ "orbit": {"q": "Skill Orbit 是怎么实现的？", "kw": ["skill orbit", "orbit", "地球", "工作流"], "a": "Skill Orbit 是我与一位同伴合作开发的网页应用，已经上线：skill-orbit.pages.dev。你可以用中文或英文输入需求，也可以上传图片、文件。大模型助手会用自定义排序算法检索 695 项 AI 技能和 520 个工作流，挑选合适的工具，写出分步说明和可直接复制的提示词，并把方案画成 3D 地球上的编号路线。继续追问，它会随时调整方案。"},
+ "spark": {"q": "介绍一下 Spark 降雨预测项目", "kw": ["spark", "降雨", "下雨", "气象", "预测"], "a": "这是我在新加坡国立大学 DSA5208 课程中的小组项目，目标是预测未来 30 分钟是否会下雨。我们用 PySpark 和 MLlib 处理了 2017–2024 年的 4850 万条气象站数据，训练 L2 正则化逻辑回归模型，并把降雨阈值作为模型输入。在 2024 年的测试数据上，AUC-ROC 为 0.84–0.88，AUC-PR 为 0.23–0.53。"},
+ "oxford": {"q": "你在牛津做的 AI 披露研究有什么发现？", "kw": ["牛津", "披露", "年报", "论文", "研究", "发现"], "a": "我想知道，在 10-K 年报中更多谈及 AI 的公司，盈利是否更好。我以英伟达、摩根大通和 CVS Health 为样本，为它们的 AI 使用程度和负责任 AI 表现评分，再与股价、盈利指标做回归，没有发现显著关联。最后写成了一篇 6,000 词的研究论文。"}
 };
 INTENTS.forEach(i=>{i.z=ZI[i.k]});
 const qOf=i=>lang==='zh'?i.z.q:i.q;
@@ -1840,7 +1860,7 @@ lb.addEventListener('click',()=>{
   nodes.forEach(([n,en,k])=>{n.nodeValue=zh?ZH[k]:en});
   attrs.forEach(([el,a,v])=>el.setAttribute(a,T(v)));
   nums.forEach(([q,en,z])=>{$(q).textContent=zh?z:en});
-  $$('.proj .big b').forEach((b,i)=>{if(i===0) b.textContent='3.1×';if(i===2) b.textContent='584'});
+  $$('.proj .big b').forEach((b,i)=>{if(i===0) b.textContent='3.1×';if(i===2) b.textContent='695'});
   onLang.forEach(f=>f());
   lb.textContent=zh?'EN':'中文';lb.lang=zh?'en':'zh-CN';lb.setAttribute('aria-label',zh?'Switch to English':'切换到中文');
   if(y) scrollBy({top:y.getBoundingClientRect().top-before,behavior:'instant'});
@@ -1910,7 +1930,18 @@ c.addEventListener('pointermove',e=>{c.style.cursor=hit(e)?'crosshair':''});
 c.addEventListener('click',e=>{const q=hit(e);if(!q)return;src.push(q);if(src.length>5)src.shift();solve();if(calm)draw(0)});
 run(c,draw)},
 rain(c){const p=ptr(c),d=Array.from({length:260},()=>[Math.random(),Math.random(),.5+Math.random()]);let wind=.15;run(c,t=>{const[x,w,h]=fit(c);x.fillStyle='#0C0935';x.fillRect(0,0,w,h);const W=p.x>0?(p.x/w-.5)*1.4:.15;wind+=(W-wind)*.06;x.lineCap='round';for(const[a,b,s]of d){const v=(b+t*s*.45)%1,y=v*h*1.1-20,X=(((a+wind*v)%1)+1)%1*w,L=16*s;x.strokeStyle=s>1.1?'#6EC6FF':'#FFD166';x.globalAlpha=.35+.5*(s-.5);x.lineWidth=1+s*1.6;x.beginPath();x.moveTo(X,y);x.lineTo(X+wind*L*1.4,y+L);x.stroke();if(y>h*.86){x.beginPath();x.ellipse(X,h*.93,(y-h*.86)*.5,(y-h*.86)*.12,0,0,7);x.lineWidth=1.3;x.stroke()}}x.globalAlpha=1})},
-orbit(c){const p=ptr(c),ds=Array.from({length:117},(_,i)=>({r:.2+.13*(i%6),a:i*2.4,s:.35/(1+i%6),c:['#6EC6FF','#FF8A65','#FFD166','#C9A7FF'][i%4]}));let tl=.45;run(c,t=>{const[x,w,h]=fit(c);x.fillStyle='#0C0935';x.fillRect(0,0,w,h);tl+=((p.y>0?.15+p.y/h*.8:.45)-tl)*.06;const R=w*.52,X=w/2,Y=h/2;x.strokeStyle='#ffffff26';for(let k=0;k<6;k++){x.beginPath();x.ellipse(X,Y,R*(.2+.13*k),R*(.2+.13*k)*tl,-.25,0,7);x.stroke()}const g=ds.map(d=>{const a=d.a+t*d.s,u=Math.cos(a)*R*d.r,v=Math.sin(a)*R*d.r*tl;return[X+u*Math.cos(.25)+v*Math.sin(.25),Y-u*Math.sin(.25)+v*Math.cos(.25),Math.sin(a),d.c]}).sort((a,b)=>a[2]-b[2]);let sun=0;for(const q of g){if(!sun&&q[2]>0){sun=1;x.fillStyle='#FFD166';x.beginPath();x.arc(X,Y,R*.09,0,7);x.fill()}x.fillStyle=q[3];x.beginPath();x.arc(q[0],q[1],4.5+q[2]*2.2,0,7);x.fill()}})},
+orbit(c){const p=ptr(c),ff=getComputedStyle(document.body).fontFamily,N=640,cs=['#6EC6FF','#FF8A65','#FFD166','#C9A7FF','#7EE09A'],
+ds=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.sin(a),y,r*Math.cos(a)]}),
+st=[[-50,14],[-25,-24],[1,22],[27,-16],[50,24]].map(([o,a])=>{o*=Math.PI/180;a*=Math.PI/180;return[Math.cos(a)*Math.sin(o),Math.sin(a),Math.cos(a)*Math.cos(o)]});let ry=0;
+run(c,t=>{const[x,w,h]=fit(c),R=Math.min(w,h)*.4,X=w/2,Y=h/2;x.fillStyle='#0C0935';x.fillRect(0,0,w,h);
+ry+=((p.x>0?(p.x/w-.5)*1.1:.3*Math.sin(t*.4))-ry)*.05;const a=Math.cos(ry),b=Math.sin(ry),e=Math.cos(.16),f=Math.sin(.16);
+const at=(v,k)=>{const u=v[0]*a+v[2]*b,z=v[2]*a-v[0]*b;return[X+R*k*u,Y-R*k*(v[1]*e-z*f),z*e+v[1]*f]};
+x.fillStyle='#1B1560';x.beginPath();x.arc(X,Y,R,0,7);x.fill();x.strokeStyle='#ffffff30';x.lineWidth=1.5;x.stroke();
+x.fillStyle='#B9B2F0';for(const d of ds){const q=at(d,1);if(q[2]<.03)continue;x.globalAlpha=.12+.38*q[2];x.beginPath();x.arc(q[0],q[1],1+R*.006*q[2],0,7);x.fill()}x.globalAlpha=1;
+const u=calm?4:Math.min(4,(t*.8)%7);x.lineCap='round';x.lineWidth=Math.max(3,R*.022);
+for(let i=0;i<4;i++){const m=Math.min(1,u-i);if(m<=0)break;const A=st[i],B=st[i+1],g=Math.acos(A[0]*B[0]+A[1]*B[1]+A[2]*B[2]);x.strokeStyle=cs[i];x.beginPath();for(let k=0;k<=24;k++){const r=k/24*m,s1=Math.sin((1-r)*g)/Math.sin(g),s2=Math.sin(r*g)/Math.sin(g),q=at([0,1,2].map(j=>A[j]*s1+B[j]*s2),1+.13*Math.sin(Math.PI*r));k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke()}
+const n=Math.max(12,R*.085);x.textAlign='center';x.textBaseline='middle';x.font=`800 ${n*1.05}px ${ff}`;
+st.forEach((v,i)=>{const q=at(v,1),on=u>=i;x.beginPath();x.arc(q[0],q[1],on?n:n*.6,0,7);x.fillStyle=on?cs[i]:'#0C0935';x.fill();if(on){x.fillStyle='#15114A';x.fillText(i+1,q[0],q[1]+n*.06)}else{x.lineWidth=2;x.strokeStyle=cs[i];x.stroke()}})})},
 words(c){const rows=Array.from({length:19},()=>{const o=[];let a=0;while(a<1){const w=.025+Math.random()*.09;o.push([a,Math.min(w,1-a),Math.random()<.13]);a+=w+.012}return o}),p=ptr(c);run(c,t=>{const[x,w,h]=fit(c);x.fillStyle='#0C0935';x.fillRect(0,0,w,h);const s=(t*.13)%1.3;rows.forEach((r,j)=>{const y=h*.07+j*h*.046;r.forEach(([a,b,k])=>{const lit=k&&(s>j/19||(p.y>0&&Math.abs(p.y-y)<40));x.fillStyle=lit?'#C9A7FF':'#ffffff2b';x.fillRect(w*.08+a*w*.84,y-(lit?2:0),b*w*.84,h*.02+(lit?4:0))})});x.fillStyle='#C9A7FF';x.globalAlpha=.35;if(s<1)x.fillRect(w*.05,h*.05+s*h*.88,w*.9,3);x.globalAlpha=1})}};
 document.querySelectorAll('[data-k]').forEach(c=>art[c.dataset.k](c));
 /* ribbon: starts where the stream ends, stops above the contact band */
